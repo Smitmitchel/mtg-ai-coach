@@ -1,17 +1,19 @@
-import json
 
-def load_cards():
-    with open("data/foundations_cards.json", "r") as file:
-        cards = json.load(file)
-
-    return cards
+import requests
 
 
-def find_card(card_name):
-    cards = load_cards()
+def find_card_by_arena_id(arena_id):
+    url = f"https://api.scryfall.com/cards/arena/{arena_id}"
 
-    for card in cards:
-        if card["name"].lower() == card_name.lower():
-            return card
+    headers = {
+        "User-Agent": "MTG-AI-Coach/0.1",
+        "Accept": "application/json"
+    }
 
-    return None
+    response = requests.get(url, headers=headers)
+
+    if response.status_code != 200:
+        print(f"Card lookup failed: {arena_id}")
+        return None
+
+    return response.json()
