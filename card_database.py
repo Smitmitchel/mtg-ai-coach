@@ -1,5 +1,25 @@
 
+import json
 import requests
+
+
+def load_cards():
+    with open("data/foundations_cards.json", "r") as file:
+        cards = json.load(file)
+
+    return cards
+
+
+def find_cards(search_term):
+    cards = load_cards()
+    matching_cards = []
+
+    for card in cards:
+        if search_term.lower() in card["name"].lower():
+            if card["name"] not in [c["name"] for c in matching_cards]:
+                matching_cards.append(card)
+
+    return matching_cards
 
 
 def find_card_by_arena_id(arena_id):
